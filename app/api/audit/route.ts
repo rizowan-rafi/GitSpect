@@ -129,6 +129,7 @@ export async function POST(request: Request) {
           }
 
           for (const toolCall of choice.tool_calls) {
+            if (toolCall.type !== "function") continue;
             const fnName = toolCall.function.name;
             const args = JSON.parse(toolCall.function.arguments || '{}');
 
